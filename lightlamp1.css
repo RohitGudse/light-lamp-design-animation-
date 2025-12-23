@@ -1,0 +1,125 @@
+/* Center container */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  perspective: 800px;
+}
+
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.simple-text {
+  position: absolute;
+  bottom: -50px;
+  width: 160px;
+  text-align: center;
+  color: white;
+  font-size: 18pt;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+/* Hide default checkbox */
+.container input {
+  display: none;
+}
+
+/* Torch styling */
+.torch {
+  display: flex;
+  justify-content: center;
+  height: 250px; /* bigger lamp */
+  width: 50px;
+  position: relative;
+}
+
+/* Head of torch */
+.head, .stick {
+  position: absolute;
+  width: 50px;
+  transform-style: preserve-3d;
+  transform: rotateX(-30deg) rotateY(45deg);
+  transition: transform 0.5s ease;
+}
+
+.head {
+  height: 50px;
+}
+
+.face {
+  position: absolute;
+  transform-style: preserve-3d;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 50% 50%;
+  background-color: #000;
+}
+
+.top { transform: rotateX(90deg) translateZ(25px); }
+.left { transform: rotateY(-90deg) translateZ(25px); }
+.right { transform: rotateY(0deg) translateZ(25px); }
+
+.top div, .left div, .right div { width: 100%; height: 100%; }
+.top div:nth-child(1), .left div:nth-child(3), .right div:nth-child(3) { background: #ffff9760; }
+.top div:nth-child(2), .left div:nth-child(1), .right div:nth-child(1) { background: #ffd80060; }
+.top div:nth-child(3), .left div:nth-child(4), .right div:nth-child(4) { background: #ffffff60; }
+.top div:nth-child(4), .left div:nth-child(2), .right div:nth-child(2) { background: #ff8f0060; }
+
+/* Stick */
+.stick {
+  position: absolute;
+  top: 50px;
+  height: 200px; /* longer lamp stick */
+}
+
+.side {
+  position: absolute;
+  width: 50px;
+  height: 200px;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: repeat(8, 12.5%);
+  transform-style: preserve-3d;
+}
+
+.side-left { transform: rotateY(-90deg) translateZ(25px); }
+.side-right { transform: rotateY(0deg) translateZ(25px); }
+
+.side div { width: 100%; height: 100%; background-color: #443622; }
+
+/* Light effect when checked */
+.container input:checked ~ .torch .face {
+  filter: drop-shadow(0 0 2px #fff)
+          drop-shadow(0 0 10px rgba(255,237,156,0.7))
+          drop-shadow(0 0 25px rgba(255,227,101,0.4));
+}
+
+.container input:checked ~ .torch .stick {
+  animation: flicker 1s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { transform: rotateX(-30deg) rotateY(45deg) translateY(0); }
+  25% { transform: rotateX(-30deg) rotateY(45deg) translateY(-2px); }
+  50% { transform: rotateX(-30deg) rotateY(45deg) translateY(2px); }
+  75% { transform: rotateX(-30deg) rotateY(45deg) translateY(-1px); }
+  100% { transform: rotateX(-30deg) rotateY(45deg) translateY(1px); }
+}
